@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Frakciópályázat</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--panel2:#18263b;--line:#293a53;--text:#edf3fb;--muted:#9eafc5;--accent:#4f9cf9;--green:#32c48d;--red:#ef6262}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172b48 0,#0b1220 55%);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);min-height:100vh;padding:28px 14px}
+main{max-width:900px;margin:auto}.top{text-align:center;margin:14px 0 28px}.mark{width:62px;height:62px;margin:auto auto 14px;border:1px solid #45658c;border-radius:18px;display:grid;place-items:center;background:#172b45;font-size:28px}.eyebrow{color:#8fbdf4;font-size:12px;letter-spacing:2px;font-weight:800}.top h1{font-size:clamp(27px,6vw,42px);margin:8px 0}.top p{color:var(--muted);margin:0}
+.panel{background:rgba(19,30,48,.96);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0005;margin-bottom:18px}
+h2{font-size:19px;margin:0 0 8px}.hint{color:var(--muted);font-size:13px;margin:0 0 22px}
+label{display:block;font-size:13px;font-weight:700;margin:17px 0 8px}
+input,select,textarea{width:100%;border:1px solid #344964;border-radius:10px;background:#0d1727;color:var(--text);padding:13px 14px;font:inherit;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px #4f9cf922}textarea{min-height:125px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px 17px;font:inherit;font-weight:800;cursor:pointer;background:var(--accent);color:#071321}
+button.secondary{background:#263951;color:var(--text);border:1px solid #3a526f}button.good{background:var(--green);color:#062217}button.bad{background:var(--red);color:#280808}
+button:disabled{opacity:.5;cursor:not-allowed}.submit{width:100%;margin-top:22px;padding:14px}
+.notice{border:1px solid #3b5270;background:#102039;color:#b9cce3;padding:12px;border-radius:10px;font-size:12px;line-height:1.5;margin-top:16px}
+.status{margin-top:14px;font-size:14px}.admin-toggle{display:flex;justify-content:space-between;align-items:center;gap:12px}.admin-area{display:none;margin-top:20px}.admin-area.open{display:block}
+.admin-login{display:flex;gap:8px;flex-wrap:wrap}.admin-login input{flex:1;min-width:170px}.application{background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}.application h3{margin:0 0 8px;font-size:16px}.meta{font-size:12px;color:var(--muted);margin-bottom:10px}.application p{white-space:pre-wrap;line-height:1.5;margin:8px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.tag{display:inline-block;padding:4px 8px;border-radius:99px;background:#263951;font-size:11px;color:#c9dcf4}.empty{color:var(--muted);text-align:center;padding:24px}
+footer{text-align:center;color:#71849d;font-size:11px;padding:8px}
+@media(min-width:650px){.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.wide{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+ <div class="mark">📋</div>
+ <div class="eyebrow">HUNGARIAN ROLEPLAY</div>
+ <h1>Frakciópályázat</h1>
+ <p>Hozd létre és mutasd be a saját frakciódat!</p>
+</header>
+
+<section class="panel">
+ <h2>📝 Pályázati adatlap</h2>
+ <p class="hint">Töltsd ki az alábbi mezőket, majd küldd be a pályázatodat.</p>
+ <form id="applicationForm">
+  <div class="fields">
+   <div><label for="discord">Discord neved</label><input id="discord" name="discord" placeholder="pl. Matyi#0000 vagy @matyi" required maxlength="80"></div>
+   <div><label for="faction">Frakció neve</label><input id="faction" name="faction" placeholder="pl. Duna-parti Autómentők" required maxlength="100"></div>
+   <div class="wide"><label for="topic">Frakció témája</label>
+    <select id="topic" name="topic" required>
+     <option value="">Válassz témát…</option><option>Rendvédelem</option><option>Egészségügy</option><option>Közlekedés</option><option>Szolgáltatás</option><option>Vállalkozás</option><option>Egyéb</option>
+    </select>
+   </div>
+   <div class="wide"><label for="description">A frakció rövid bemutatása</label><textarea id="description" name="description" placeholder="Írd le röviden, mivel foglalkozna a frakció, milyen feladatokat végezne, és miért lenne hasznos a szerveren…" required maxlength="1500"></textarea></div>
+  </div>
+  <button class="submit" type="submit">📨 Pályázat beküldése</button>
+  <div class="status" id="formStatus" role="status"></div>
+ </form>
+ <div class="notice">Bemutató verzió: a beküldött adatok jelenleg csak ebben a böngészőben tárolódnak. Nyilvános használathoz közös adatbázis és admin-hitelesítés szükséges.</div>
+</section>
+
+<section class="panel">
+ <div class="admin-toggle">
+  <div><h2>🔐 Admin felület</h2><p class="hint" style="margin:5px 0 0">Beérkezett pályázatok kezelése</p></div>
+  <button class="secondary" id="adminToggle" type="button">Megnyitás</button>
+ </div>
+ <div class="admin-area" id="adminArea">
+  <div class="notice">Ez a bemutató adminfelülete, nem valódi, biztonságos belépés. Éles használat előtt szerveroldali jogosultságkezelést kell beállítani.</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap">
+   <strong>📂 Pályázatok</strong><button class="secondary" id="clearAll" type="button">Összes törlése</button>
+  </div>
+  <div id="applications"><div class="empty">Még nincs beérkezett pályázat.</div></div>
+ </div>
+</section>
+<footer>Frakciópályázati rendszer · Bemutató</footer>
+</main>
+<script>
+const KEY='rp_faction_applications_v1';
+const $=id=>document.getElementById(id);
+function getApps(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return []}}
+function saveApps(a){localStorage.setItem(KEY,JSON.stringify(a))}
+function render(){
+ const apps=getApps(),root=$('applications');
+ if(!apps.length){root.innerHTML='<div class="empty">Még nincs beérkezett pályázat.</div>';return}
+ root.innerHTML='';
+ apps.slice().reverse().forEach(app=>{
+  const card=document.createElement('article');card.className='application';
+  const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  card.innerHTML=`<h3>${safe(app.faction)}</h3><div class="meta">Beküldő: <b>${safe(app.discord)}</b> · ${safe(app.date)}</div><span class="tag">${safe(app.topic)}</span><p>${safe(app.description)}</p><span class="tag">Állapot: ${safe(app.status)}</span><div class="actions"><button class="good" data-action="Elfogadva" data-id="${app.id}">✓ Elfogadás</button><button class="bad" data-action="Elutasítva" data-id="${app.id}">✕ Elutasítás</button><button class="secondary" data-action="Törlés" data-id="${app.id}">Törlés</button></div>`;
+  root.appendChild(card);
+ });
+}
+$('applicationForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const app={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),discord:$('discord').value.trim(),faction:$('faction').value.trim(),topic:$('topic').value,description:$('description').value.trim(),date:new Date().toLocaleString('hu-HU'),status:'Függőben'};
+ const apps=getApps();apps.push(app);saveApps(apps);e.target.reset();
+ $('formStatus').textContent='✅ A pályázat elmentve ebben a böngészőben.';render();
+});
+$('adminToggle').addEventListener('click',()=>{$('adminArea').classList.toggle('open');$('adminToggle').textContent=$('adminArea').classList.contains('open')?'Bezárás':'Megnyitás';render()});
+$('applications').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-action]');if(!b)return;
+ const apps=getApps(),i=apps.findIndex(x=>x.id===b.dataset.id);if(i<0)return;
+ if(b.dataset.action==='Törlés')apps.splice(i,1);else apps[i].status=b.dataset.action;
+ saveApps(apps);render();
+});
+$('clearAll').addEventListener('click',()=>{if(confirm('Biztosan törlöd az összes pályázatot?')){saveApps([]);render()}});
+render();
+</script>
+</body>
+</html>
